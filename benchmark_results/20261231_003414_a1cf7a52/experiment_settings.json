@@ -1,0 +1,30 @@
+{
+  "database_name": "insertion_bench_20261231_003414_a1cf7a52",
+  "dataset_sizes": [
+    100
+  ],
+  "repeats": 1,
+  "warmups_per_case": 0,
+  "max_batch_size": 1000,
+  "dataset_seed": 42,
+  "order_seed": 2026,
+  "mysql_version": "8.0.44",
+  "mongo_version": "9.0.9",
+  "mysql_autocommit": true,
+  "mysql_innodb_flush_log_at_trx_commit": 1,
+  "mysql_sync_binlog": 1,
+  "mysql_log_bin": 1,
+  "mongo_write_concern": {
+    "w": 1,
+    "j": true
+  },
+  "mongo_retry_writes": false,
+  "mysql_connector_version": "26.10.0",
+  "pymongo_version": "4.20.3",
+  "python_version": "3.14.0",
+  "os": "Windows-11-10.0.26300-SP0",
+  "machine": "AMD64",
+  "logical_cpu_count": 12,
+  "timer": "time.perf_counter",
+  "note": "One client, sequential writes. Fresh table/collection per trial. Timing includes driver work and acknowledged writes, excludes setup and count verification."
+}

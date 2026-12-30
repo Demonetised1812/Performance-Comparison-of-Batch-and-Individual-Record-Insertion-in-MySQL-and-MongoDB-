@@ -1,82 +1,153 @@
-# MySQL and MongoDB Insertion Benchmark
+# Batch vs Individual Record Insertion in MySQL and MongoDB
 
-## 1. Overview
+This repository contains the code, data and results for our SEG2102 Database Management Systems final assessment (Sunway University, September 2026 session).
 
-This Python program compares the performance of individual and batch record insertion in MySQL and MongoDB. It generates synthetic customer records and measures insertion time, throughput and performance consistency across different dataset sizes.
+We measured how long MySQL and MongoDB take to insert 100, 1,000, 10,000 and 100,000 customer records, one record at a time and in batches of up to 1,000.
 
-## 2. Requirements
+**Start here:** open [`insertion_benchmark.ipynb`](insertion_benchmark.ipynb). It recalculates every result in our report from the raw data and can also run the benchmark on your own computer.
 
-- Python 3
-- MySQL Server (8.0.44 used in the study)
-- MongoDB Community Server (9.0.9 used in the study)
-- MySQL Connector/Python and PyMongo
+**Authors:** Chu Zheng Yao (25010018), Aman Bin Basheer (24141491), Loke Zhi Han (23065162)
 
-Install the Python libraries using the terminal:
+## Main results
 
-```bash
-python -m pip install mysql-connector-python pymongo
+Mean time in seconds over five runs:
+
+| Records | MySQL individual | MySQL batch | MongoDB individual | MongoDB batch |
+| ---: | ---: | ---: | ---: | ---: |
+| 100 | 0.147934 | 0.006376 | 0.101796 | 0.003058 |
+| 1,000 | 1.567553 | 0.033209 | 1.019478 | 0.010018 |
+| 10,000 | 15.891146 | 0.226535 | 8.770610 | 0.087320 |
+| 100,000 | 140.196208 | 1.958202 | 92.042138 | 0.752304 |
+
+![Mean execution time by dataset size](figures/fig2_execution_time.png)
+
+## Repository structure
+
+```text
+.
+├── README.md                          This guide
+├── requirements.txt                   Python packages to install
+├── insertion_benchmark.ipynb          Main notebook: benchmark, analysis, checks and charts
+├── database_insertion_benchmark.py    Benchmark code, used by the notebook
+├── benchmark_results/
+│   └── 20261224_174803_8cebb367/      The run used in our report
+│       ├── customers.csv              Generated dataset (100,000 records)
+│       ├── raw_results.csv            All 80 measured runs
+│       ├── summary_results.csv        Statistics for each test case
+│       └── experiment_settings.json   Versions and database settings
+├── figures/                           Charts created by the notebook
+└── screenshots/                       Evidence of the original run, in order
 ```
 
-## 3. How to Run
+Keep the notebook, the script and `benchmark_results/` together, because the notebook loads both.
 
-1. Make sure both MySQL and MongoDB servers are running locally. MySQL uses port `3306` and MongoDB uses port `27017` by default. On Windows, check their status in PowerShell:
+## Setup
+
+You need Python 3.11 or newer. We used Python 3.14.0.
+
+1. Download the repository (**Code > Download ZIP**, then extract it) or clone it:
+
+   ```bash
+   git clone https://github.com/Demonetised1812/Performance-Comparison-of-Batch-and-Individual-Record-Insertion-in-MySQL-and-MongoDB-.git
+   ```
+
+2. Open a terminal in the repository's main folder and install the packages:
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+## Option A: check our results (no database needed)
+
+1. Start Jupyter from the main folder:
+
+   ```bash
+   python -m notebook insertion_benchmark.ipynb
+   ```
+
+   You can also open the file in VS Code with the Python and Jupyter extensions.
+
+2. Leave `RUN_MODE = "off"` in Section 1.
+3. Choose **Run > Run All Cells**.
+
+The last cell should print `ALL CHECKS PASSED`. This takes a few seconds.
+
+## Option B: run the benchmark yourself
+
+You also need these servers running on your computer:
+
+| Server | Version we used | Default port |
+| --- | --- | --- |
+| MySQL Server | 8.0.44 | 3306 |
+| MongoDB Community Server | 9.0.9 | 27017 |
+
+1. Check that both are running. On Windows, use PowerShell:
 
    ```powershell
    Get-Service *mysql*, *mongo*
    ```
 
-2. Open the folder containing `database_insertion_benchmark.py` in VS Code or a terminal. No databases, tables or collections need to be created manually.
+2. In Section 1 of the notebook, set `RUN_MODE`:
 
-3. Run a quick test to check both database connections:
+   | Value | What it runs | Time |
+   | --- | --- | --- |
+   | `"quick"` | 100 records, 4 test cases, 1 run each | Seconds |
+   | `"full"` | 16 test cases, 5 measured runs each, plus 16 warm-ups | About 27 minutes on our PC |
 
-   ```bash
-   python database_insertion_benchmark.py --quick
-   ```
+3. Run all cells and type your MySQL password when asked. It is hidden and is not saved. Never write it in a cell.
 
-4. Enter your MySQL root password when prompted. The password will not appear as you type. The program assumes a local MongoDB installation without authentication by default.
+You do not need to create any databases or tables. Each run creates its own database and its own results folder, and never overwrites our results.
 
-5. Run the full experiment with five repetitions per test case, matching the research report:
+Your times will differ from ours because they depend on your computer. Batch insertion should still be faster than individual insertion.
 
-   ```bash
-   python database_insertion_benchmark.py --repeats 5
-   ```
-
-   The experiment performs 80 measured runs and 16 unmeasured warm-up runs. Keep both database servers running until it finishes. MySQL Workbench and MongoDB Compass do not need to remain open.
-
-## 4. What the Program Does
-
-- Generates the same synthetic customer data for both databases.
-- Tests 100, 1,000, 10,000 and 100,000 records using four insertion configurations: MySQL individual, MySQL batch, MongoDB individual and MongoDB batch.
-- Uses a maximum batch size of 1,000 records.
-- Creates uniquely named benchmark databases and resets only their test table or collection before each trial.
-- Measures insertion execution time using `time.perf_counter()`, excluding data generation, database setup and record-count verification.
-- Verifies that the expected number of records was inserted after each run.
-- Calculates average execution time, sample standard deviation, throughput and batch time reduction.
-
-## 5. Output Files
-
-Results are saved in a new subfolder inside `benchmark_results/` for each execution.
-
-| File | Description |
-| --- | --- |
-| `customers.csv` | Generated customer dataset |
-| `raw_results.csv` | Individual measured test results |
-| `summary_results.csv` | Calculated performance statistics for each test case |
-| `experiment_settings.json` | Database versions, test settings and system information |
-
-Open `summary_results.csv` in Excel to analyse the results and create graphs. The last trial in each benchmark database remains available for inspection.
-
-## 6. Optional Commands
+### Run without the notebook
 
 ```bash
-# Run with the default 10 repetitions
-python database_insertion_benchmark.py
-
-# Run with three repetitions
-python database_insertion_benchmark.py --repeats 3
-
-# Display all available options
-python database_insertion_benchmark.py --help
+python database_insertion_benchmark.py --quick
+python database_insertion_benchmark.py --repeats 5
 ```
 
-For consistent results, use the same computer and database configuration throughout the experiment and avoid running resource-intensive applications during testing.
+Without `--repeats`, the script uses 10 repetitions, not the 5 used in our report.
+
+### Different login or port
+
+The defaults are MySQL user `root` on `127.0.0.1:3306`, and MongoDB on `127.0.0.1:27017` without a login. To change them, set `MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_USER`, `MYSQL_PASSWORD` or `MONGO_URI` as environment variables before starting Jupyter.
+
+## How the benchmark works
+
+- Both databases receive the same records, generated with random seed 42.
+- The table or collection is recreated before every run.
+- Only the insertions are timed, using `time.perf_counter()`.
+- After each run, the records are counted to confirm that all of them were inserted.
+- The order of the test cases is shuffled in every round (seed 2026).
+- MySQL commits each statement (`autocommit` on, `innodb_flush_log_at_trx_commit=1`, `sync_binlog=1`).
+- MongoDB confirms each write after journaling (`w=1`, `j=true`).
+
+The script records the MySQL flush settings but does not change them.
+
+## Where each report item comes from
+
+| Report item | Notebook section |
+| --- | --- |
+| Table II, experimental setup (software and database settings) | 2 |
+| Table III, sample records | 3 |
+| Table IV, test cases | 4 |
+| Table A.I, all measured runs | 6 |
+| Equations 1 to 5, Tables V, VI and VII | 7 |
+| Check that the results match the report | 8 |
+| Figs. 2 and 3 | 9 |
+| Table VIII, comparison with prior study | 10 |
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| `ModuleNotFoundError` | Run `python -m pip install -r requirements.txt`, and select the same Python as the notebook kernel |
+| `FileNotFoundError` in Section 1 | Open the notebook from the repository's main folder |
+| `Access denied for user 'root'` | Run the cell again and re-enter the MySQL password |
+| `Can't connect to MySQL server` | Start the MySQL service and check port 3306 |
+| `ServerSelectionTimeoutError` | Start the MongoDB service and check port 27017 |
+
+## Clean up
+
+Live runs leave databases named `insertion_bench_<date>_<time>_<id>` in both servers so you can inspect them. Delete them in MySQL Workbench and MongoDB Compass when you are done. A run that fails to connect also leaves a folder in `benchmark_results/` containing only `customers.csv`, which you can delete.

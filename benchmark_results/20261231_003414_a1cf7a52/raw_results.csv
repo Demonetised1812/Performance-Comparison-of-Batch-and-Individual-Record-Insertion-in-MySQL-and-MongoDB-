@@ -1,0 +1,5 @@
+test_id,database,method,records,batch_size,run,execution_time_seconds,records_inserted,throughput_records_per_second
+TC03,MongoDB,Individual,100,1,1,0.15836980000312906,100,631.4335182466872
+TC04,MongoDB,Batch,100,100,1,0.002979199998662807,100,33566.05801721412
+TC02,MySQL,Batch,100,100,1,0.02136389999941457,100,4680.793300976894
+TC01,MySQL,Individual,100,1,1,0.1851462999911746,100,540.1134130402105

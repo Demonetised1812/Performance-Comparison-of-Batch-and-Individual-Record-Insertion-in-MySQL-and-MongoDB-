@@ -1,0 +1,101 @@
+customer_id,name,email,age,city,balance_cents
+1,Customer 1,customer1@example.com,58,Kuala Lumpur,26225
+2,Customer 2,customer2@example.com,65,Penang,256787
+3,Customer 3,customer3@example.com,32,Johor Bahru,772246
+4,Customer 4,customer4@example.com,24,Melaka,91161
+5,Customer 5,customer5@example.com,55,Ipoh,33326
+6,Customer 6,customer6@example.com,19,Kuala Lumpur,229258
+7,Customer 7,customer7@example.com,32,Melaka,631262
+8,Customer 8,customer8@example.com,19,Melaka,208496
+9,Customer 9,customer9@example.com,63,Melaka,439898
+10,Customer 10,customer10@example.com,32,Ipoh,617889
+11,Customer 11,customer11@example.com,35,Kuala Lumpur,795667
+12,Customer 12,customer12@example.com,28,Ipoh,356778
+13,Customer 13,customer13@example.com,35,Johor Bahru,225772
+14,Customer 14,customer14@example.com,39,Kuala Lumpur,97251
+15,Customer 15,customer15@example.com,42,Kuala Lumpur,376417
+16,Customer 16,customer16@example.com,40,Melaka,277370
+17,Customer 17,customer17@example.com,20,Ipoh,562275
+18,Customer 18,customer18@example.com,25,Ipoh,82627
+19,Customer 19,customer19@example.com,53,Penang,869693
+20,Customer 20,customer20@example.com,58,Melaka,928463
+21,Customer 21,customer21@example.com,41,Melaka,201629
+22,Customer 22,customer22@example.com,63,Kuala Lumpur,48050
+23,Customer 23,customer23@example.com,60,Johor Bahru,810620
+24,Customer 24,customer24@example.com,36,Kuala Lumpur,896865
+25,Customer 25,customer25@example.com,32,Kuala Lumpur,398591
+26,Customer 26,customer26@example.com,35,Ipoh,666563
+27,Customer 27,customer27@example.com,41,Johor Bahru,388162
+28,Customer 28,customer28@example.com,40,Johor Bahru,702729
+29,Customer 29,customer29@example.com,35,Kuala Lumpur,638720
+30,Customer 30,customer30@example.com,58,Johor Bahru,560086
+31,Customer 31,customer31@example.com,64,Johor Bahru,171339
+32,Customer 32,customer32@example.com,47,Ipoh,283060
+33,Customer 33,customer33@example.com,58,Melaka,230283
+34,Customer 34,customer34@example.com,61,Penang,883794
+35,Customer 35,customer35@example.com,21,Johor Bahru,861722
+36,Customer 36,customer36@example.com,20,Penang,420651
+37,Customer 37,customer37@example.com,35,Kuala Lumpur,221231
+38,Customer 38,customer38@example.com,54,Penang,222955
+39,Customer 39,customer39@example.com,59,Ipoh,414850
+40,Customer 40,customer40@example.com,59,Ipoh,149811
+41,Customer 41,customer41@example.com,34,Johor Bahru,258607
+42,Customer 42,customer42@example.com,65,Melaka,565158
+43,Customer 43,customer43@example.com,34,Melaka,449245
+44,Customer 44,customer44@example.com,55,Ipoh,379580
+45,Customer 45,customer45@example.com,32,Johor Bahru,534277
+46,Customer 46,customer46@example.com,49,Kuala Lumpur,792495
+47,Customer 47,customer47@example.com,21,Kuala Lumpur,160265
+48,Customer 48,customer48@example.com,58,Johor Bahru,830555
+49,Customer 49,customer49@example.com,61,Ipoh,625380
+50,Customer 50,customer50@example.com,22,Ipoh,400156
+51,Customer 51,customer51@example.com,56,Ipoh,554816
+52,Customer 52,customer52@example.com,34,Melaka,902592
+53,Customer 53,customer53@example.com,18,Kuala Lumpur,714825
+54,Customer 54,customer54@example.com,52,Penang,805934
+55,Customer 55,customer55@example.com,59,Penang,116970
+56,Customer 56,customer56@example.com,36,Ipoh,165840
+57,Customer 57,customer57@example.com,47,Kuala Lumpur,757168
+58,Customer 58,customer58@example.com,64,Penang,524902
+59,Customer 59,customer59@example.com,29,Melaka,956959
+60,Customer 60,customer60@example.com,24,Penang,882554
+61,Customer 61,customer61@example.com,58,Melaka,638551
+62,Customer 62,customer62@example.com,30,Johor Bahru,392077
+63,Customer 63,customer63@example.com,28,Melaka,999816
+64,Customer 64,customer64@example.com,51,Kuala Lumpur,628038
+65,Customer 65,customer65@example.com,38,Ipoh,20422
+66,Customer 66,customer66@example.com,25,Penang,921406
+67,Customer 67,customer67@example.com,37,Johor Bahru,60738
+68,Customer 68,customer68@example.com,33,Melaka,992948
+69,Customer 69,customer69@example.com,23,Kuala Lumpur,767460
+70,Customer 70,customer70@example.com,49,Kuala Lumpur,797549
+71,Customer 71,customer71@example.com,52,Johor Bahru,134628
+72,Customer 72,customer72@example.com,60,Ipoh,992842
+73,Customer 73,customer73@example.com,53,Johor Bahru,277932
+74,Customer 74,customer74@example.com,51,Melaka,443692
+75,Customer 75,customer75@example.com,31,Melaka,791952
+76,Customer 76,customer76@example.com,64,Johor Bahru,747581
+77,Customer 77,customer77@example.com,37,Ipoh,704314
+78,Customer 78,customer78@example.com,59,Penang,459381
+79,Customer 79,customer79@example.com,51,Ipoh,126882
+80,Customer 80,customer80@example.com,33,Johor Bahru,67136
+81,Customer 81,customer81@example.com,39,Kuala Lumpur,616886
+82,Customer 82,customer82@example.com,53,Johor Bahru,617024
+83,Customer 83,customer83@example.com,32,Kuala Lumpur,74441
+84,Customer 84,customer84@example.com,63,Kuala Lumpur,240062
+85,Customer 85,customer85@example.com,22,Kuala Lumpur,901393
+86,Customer 86,customer86@example.com,39,Kuala Lumpur,539131
+87,Customer 87,customer87@example.com,33,Penang,701474
+88,Customer 88,customer88@example.com,49,Johor Bahru,565427
+89,Customer 89,customer89@example.com,26,Melaka,604201
+90,Customer 90,customer90@example.com,48,Johor Bahru,822733
+91,Customer 91,customer91@example.com,48,Ipoh,199659
+92,Customer 92,customer92@example.com,24,Kuala Lumpur,690993
+93,Customer 93,customer93@example.com,45,Penang,444154
+94,Customer 94,customer94@example.com,44,Ipoh,905798
+95,Customer 95,customer95@example.com,64,Kuala Lumpur,706073
+96,Customer 96,customer96@example.com,59,Kuala Lumpur,63556
+97,Customer 97,customer97@example.com,43,Penang,839482
+98,Customer 98,customer98@example.com,24,Johor Bahru,200896
+99,Customer 99,customer99@example.com,30,Melaka,470405
+100,Customer 100,customer100@example.com,26,Ipoh,192401

@@ -1,0 +1,7 @@
+# Versions used in the study
+mysql-connector-python==26.10.0
+pymongo==4.20.3
+# Needed by the notebook (tables, charts, Jupyter)
+pandas>=2.2
+matplotlib>=3.8
+notebook>=7
